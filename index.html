@@ -1,0 +1,96 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Mini Aventura Romántica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="gameShell" aria-label="Mini juego romántico">
+      <header class="topBar">
+        <div class="brand">
+          <span class="dot"></span>
+          <span class="brandText">Aventura de Amor</span>
+        </div>
+        <div class="hint" id="hintTop">Flechas + Espacio + A/X</div>
+      </header>
+
+      <div class="stage">
+        <canvas id="game" width="1280" height="720" aria-label="Lienzo del juego"></canvas>
+
+        <!-- Fade / transición -->
+        <div class="fade" id="fade"></div>
+
+        <!-- Caja de narración -->
+        <div class="dialog" id="dialog" role="status" aria-live="polite">
+          <div class="dialogHeader">
+            <div class="name" id="speaker">Narrador</div>
+            <div class="skip" id="skipHint">Toca / Enter para saltar</div>
+          </div>
+          <div class="dialogBody">
+            <p id="dialogText"></p>
+          </div>
+        </div>
+
+        <!-- Intro overlay -->
+        <div class="overlay overlayIntro" id="introOverlay" aria-hidden="false">
+          <div class="card">
+            <h1 class="title">Un mini juego para ti 💘</h1>
+            <p class="subtitle">Una aventura cortita… pero con todo mi corazón.</p>
+            <button class="btn primary" id="btnStart">Empezar</button>
+            <p class="micro">Tip: en móvil usa los botones en pantalla.</p>
+          </div>
+        </div>
+
+        <!-- Final overlay (Pregunta SI/NO) -->
+        <div class="overlay overlayFinal" id="finalOverlay" aria-hidden="true">
+          <div class="card finalCard">
+            <h2 class="question">¿Quieres ser mi San Valentín?</h2>
+            <div class="btnRow" id="btnRow">
+              <button class="btn yes" id="btnYes">SI</button>
+              <button class="btn no" id="btnNo">NO</button>
+            </div>
+            <p class="micro" id="finalMicro">Pista: el “NO” se pone tímido 😳</p>
+          </div>
+
+          <!-- Celebración -->
+          <div class="celebrate" id="celebrate" aria-hidden="true">
+            <div class="card celebrateCard">
+              <h2 class="big" id="celebrateTitle">¡Sabía que dirías que sí! 💖</h2>
+              <p class="sub" id="celebrateText">Gracias por ser mi lugar favorito en el mundo.</p>
+              <button class="btn primary" id="btnReplay">Repetir</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles móviles -->
+        <div class="mobileControls" id="mobileControls" aria-hidden="true">
+          <div class="leftPad">
+            <button class="padBtn" data-key="ArrowLeft" aria-label="Izquierda">◀</button>
+            <button class="padBtn" data-key="ArrowRight" aria-label="Derecha">▶</button>
+          </div>
+          <div class="rightPad">
+            <button class="padBtn jump" data-key="Space" aria-label="Saltar">⤒</button>
+            <button class="padBtn atk" data-key="KeyA" aria-label="Atacar">✦</button>
+          </div>
+        </div>
+
+        <!-- HUD simple -->
+        <div class="hud" id="hud">
+          <div class="life" id="life">❤❤❤</div>
+          <div class="sceneTag" id="sceneTag">INTRO</div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span class="footText">Hecho con pastel + cariño ✨</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
